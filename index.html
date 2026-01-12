@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELES - Online Cinema Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/3d-effects.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <span>E</span>
+                </div>
+                <span data-key="site-title">ELES</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-key="nav-home">Home</a>
+                <a href="#movies" class="nav-link" data-key="nav-movies">Movies</a>
+                <a href="#series" class="nav-link" data-key="nav-series">Series</a>
+                <a href="#genres" class="nav-link" data-key="nav-genres">Genres</a>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search movies..." data-key="search-placeholder">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="en">EN</option>
+                        <option value="ru">RU</option>
+                        <option value="ky">KY</option>
+                    </select>
+                </div>
+                <button class="theme-toggle nav-btn" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="favorites-btn nav-btn" id="favoritesBtn">
+                    <i class="fas fa-heart"></i>
+                    <span class="favorites-count">0</span>
+                </button>
+                <a href="admin/login.html" class="admin-btn" data-key="admin-panel">
+                    <i class="fas fa-user-shield"></i>
+                    Admin
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="hero-slide active" data-bg="https://images.unsplash.com/photo-1489599735734-79b4f9ab7b34?w=1920&h=1080&fit=crop">
+                <div class="hero-content">
+                    <div class="hero-badge">Featured Movie</div>
+                    <h1 class="hero-title">The Matrix Resurrections</h1>
+                    <p class="hero-description">Return to a world of two realities: one, everyday life; the other, what lies behind it.</p>
+                    <div class="hero-meta">
+                        <span class="rating">★ 8.7</span>
+                        <span class="year">2021</span>
+                        <span class="genre">Sci-Fi</span>
+                        <span class="duration">148 min</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="watchMovie(1)">
+                            <i class="fas fa-play"></i>
+                            <span data-key="watch-now">Watch Now</span>
+                        </button>
+                        <button class="btn btn-secondary" onclick="showTrailer(1)">
+                            <i class="fas fa-film"></i>
+                            <span data-key="trailer">Trailer</span>
+                        </button>
+                        <button class="btn btn-outline" onclick="addToFavorites(1)">
+                            <i class="fas fa-plus"></i>
+                            <span data-key="my-list">My List</span>
+                        </button>
+                        <button class="btn btn-info" onclick="openMovieModal(1)">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-key="more-info">More Info</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        <div class="hero-controls">
+            <button class="hero-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+            <button class="hero-next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <div class="container">
+            <div class="quick-actions-grid">
+                <button class="quick-action-btn" onclick="showSection('trending')">
+                    <i class="fas fa-fire"></i>
+                    <span data-key="trending">Trending</span>
+                </button>
+                <button class="quick-action-btn" onclick="showSection('new-releases')">
+                    <i class="fas fa-star"></i>
+                    <span data-key="new-releases">New Releases</span>
+                </button>
+                <button class="quick-action-btn" onclick="showSection('top-rated')">
+                    <i class="fas fa-trophy"></i>
+                    <span data-key="top-rated">Top Rated</span>
+                </button>
+                <button class="quick-action-btn" onclick="showFavorites()">
+                    <i class="fas fa-heart"></i>
+                    <span data-key="favorites">Favorites</span>
+                </button>
+                <button class="quick-action-btn" onclick="showRandomMovie()">
+                    <i class="fas fa-random"></i>
+                    <span data-key="random">Random</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Movies -->
+    <section class="featured-section section" id="movies">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-key="featured-movies">Featured Movies</h2>
+                <div class="section-controls">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="action">Action</button>
+                    <button class="filter-btn" data-filter="drama">Drama</button>
+                    <button class="filter-btn" data-filter="comedy">Comedy</button>
+                    <button class="filter-btn" data-filter="horror">Horror</button>
+                    <button class="filter-btn" data-filter="sci-fi">Sci-Fi</button>
+                </div>
+            </div>
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Movies will be loaded here -->
+            </div>
+            <div class="load-more-container">
+                <button class="btn btn-outline load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i>
+                    <span data-key="load-more">Load More</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section section" id="genres">
+        <div class="container">
+            <h2 class="section-title" data-key="categories">Browse by Genre</h2>
+            <div class="categories-grid">
+                <div class="category-card hover-3d" data-category="action" onclick="filterByCategory('action')">
+                    <div class="category-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3 data-key="category-action">Action</h3>
+                    <p class="category-count">245 movies</p>
+                </div>
+                <div class="category-card hover-3d" data-category="drama" onclick="filterByCategory('drama')">
+                    <div class="category-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3 data-key="category-drama">Drama</h3>
+                    <p class="category-count">189 movies</p>
+                </div>
+                <div class="category-card hover-3d" data-category="comedy" onclick="filterByCategory('comedy')">
+                    <div class="category-icon">
+                        <i class="fas fa-laugh"></i>
+                    </div>
+                    <h3 data-key="category-comedy">Comedy</h3>
+                    <p class="category-count">156 movies</p>
+                </div>
+                <div class="category-card hover-3d" data-category="horror" onclick="filterByCategory('horror')">
+                    <div class="category-icon">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <h3 data-key="category-horror">Horror</h3>
+                    <p class="category-count">98 movies</p>
+                </div>
+                <div class="category-card hover-3d" data-category="romance" onclick="filterByCategory('romance')">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-key="category-romance">Romance</h3>
+                    <p class="category-count">134 movies</p>
+                </div>
+                <div class="category-card hover-3d" data-category="sci-fi" onclick="filterByCategory('sci-fi')">
+                    <div class="category-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-key="category-scifi">Sci-Fi</h3>
+                    <p class="category-count">87 movies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <span>E</span>
+                        </div>
+                        <span>ELES</span>
+                    </div>
+                    <p data-key="footer-description">Your ultimate destination for premium online entertainment</p>
+                    <div class="social-links">
+                        <a href="#" onclick="openSocialLink('facebook')"><i class="fab fa-facebook"></i></a>
+                        <a href="#" onclick="openSocialLink('twitter')"><i class="fab fa-twitter"></i></a>
+                        <a href="#" onclick="openSocialLink('instagram')"><i class="fab fa-instagram"></i></a>
+                        <a href="#" onclick="openSocialLink('youtube')"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-key="footer-movies">Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('action')" data-key="category-action">Action</a></li>
+                        <li><a href="#" onclick="filterByCategory('drama')" data-key="category-drama">Drama</a></li>
+                        <li><a href="#" onclick="filterByCategory('comedy')" data-key="category-comedy">Comedy</a></li>
+                        <li><a href="#" onclick="filterByCategory('horror')" data-key="category-horror">Horror</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-key="footer-support">Support</h3>
+                    <ul>
+                        <li><a href="#" onclick="showHelp()" data-key="footer-help">Help Center</a></li>
+                        <li><a href="#" onclick="showContact()" data-key="footer-contact">Contact Us</a></li>
+                        <li><a href="#" onclick="showPrivacy()" data-key="footer-privacy">Privacy Policy</a></li>
+                        <li><a href="#" onclick="showTerms()" data-key="footer-terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-key="footer-account">Account</h3>
+                    <ul>
+                        <li><a href="#" onclick="showProfile()" data-key="footer-profile">My Profile</a></li>
+                        <li><a href="#" onclick="showFavorites()" data-key="footer-favorites">My Favorites</a></li>
+                        <li><a href="#" onclick="showWatchlist()" data-key="footer-watchlist">Watchlist</a></li>
+                        <li><a href="#" onclick="showSettings()" data-key="footer-settings">Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ELES. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showPrivacy()">Privacy</a>
+                    <a href="#" onclick="showTerms()">Terms</a>
+                    <a href="#" onclick="showCookies()">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body">
+                <div class="movie-details">
+                    <div class="movie-poster-container">
+                        <img id="modalPoster" src="" alt="Movie Poster">
+                        <button class="play-overlay" onclick="watchMovieFromModal()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="movie-info">
+                        <h2 id="modalTitle"></h2>
+                        <div class="movie-meta">
+                            <span id="modalYear"></span>
+                            <span id="modalGenre"></span>
+                            <span id="modalRating"></span>
+                            <span id="modalDuration"></span>
+                        </div>
+                        <p id="modalDescription"></p>
+                        <div class="movie-actions">
+                            <button class="btn btn-primary" onclick="watchMovieFromModal()">
+                                <i class="fas fa-play"></i>
+                                <span data-key="watch-movie">Watch Movie</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showTrailerFromModal()">
+                                <i class="fas fa-film"></i>
+                                <span data-key="trailer">Trailer</span>
+                            </button>
+                            <button class="btn btn-outline" onclick="addToFavoritesFromModal()">
+                                <i class="fas fa-heart"></i>
+                                <span data-key="add-to-favorites">Add to Favorites</span>
+                            </button>
+                            <button class="btn btn-outline" onclick="shareMovie()">
+                                <i class="fas fa-share"></i>
+                                <span data-key="share">Share</span>
+                            </button>
+                        </div>
+                        <div class="movie-cast" id="modalCast">
+                            <!-- Cast will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="modal video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="modal-close video-close" onclick="closeVideoPlayer()">&times;</button>
+            <div class="video-container">
+                <video id="videoPlayer" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay" id="videoOverlay">
+                    <div class="video-info">
+                        <h3 id="videoTitle"></h3>
+                        <div class="video-controls">
+                            <button class="video-btn" onclick="togglePlay()">
+                                <i class="fas fa-play" id="playPauseIcon"></i>
+                            </button>
+                            <button class="video-btn" onclick="toggleFullscreen()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button class="video-btn" onclick="toggleMute()">
+                                <i class="fas fa-volume-up" id="muteIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal" id="favoritesModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeFavoritesModal()">&times;</button>
+            <div class="modal-header">
+                <h2 data-key="favorites">My Favorites</h2>
+                <button class="btn btn-outline" onclick="clearAllFavorites()">
+                    <i class="fas fa-trash"></i>
+                    <span data-key="clear-all">Clear All</span>
+                </button>
+            </div>
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorites will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer">
+        <!-- Notifications will appear here -->
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/movies-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
